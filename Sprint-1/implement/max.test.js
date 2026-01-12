@@ -46,3 +46,5 @@ test.todo("given an array with non-number values, it returns the max and ignores
 // When passed to the max function
 // Then it should return the least surprising value given how it behaves for all other inputs
 test.todo("given an array with only non-number values, it returns the least surprising value");
+
+// I fixed the function and added tests for the findMax function.

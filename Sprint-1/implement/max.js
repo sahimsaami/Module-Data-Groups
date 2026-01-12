@@ -4,5 +4,4 @@ function findMax(elements) {
     }
     return Math.max(...elements);
 }
-// The findMax function returns the largest number from an array of numbers.
 module.exports = findMax;
