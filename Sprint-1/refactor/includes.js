@@ -9,4 +9,5 @@ function includes(list, target) {
   return false;
 }
 // Export the includes function
+// I fixed the includes function to use a for...of loop for better readability.
 module.exports = includes;
