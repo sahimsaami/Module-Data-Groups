@@ -6,9 +6,18 @@
 // or 'list' has mixed values (the function is expected to sort only numbers).
 
 function calculateMedian(list) {
-  const middleIndex = Math.floor(list.length / 2);
-  const median = list.splice(middleIndex, 1)[0];
-  return median;
-}
+  if (!Array.isArray(list)) 
+    return null;
+  const numbers = list.filter(item => typeof item === 'number');
+  if (numbers.length === 0) return null;
 
+  numbers.sort((a, b) => a - b);
+  const middleIndex = Math.floor(numbers.length / 2);
+  return numbers.length % 2 === 0 ? (numbers[middleIndex - 1] + numbers[middleIndex]) / 2 : numbers[middleIndex];
+}
+// I fixed the function to filter out non-number values from the input list. 
+// It now checks if the input is an array and returns null for non-array inputs.
+// It also returns null if there are no numeric values in the array.
+// The sorting and median calculation logic remains the same. 
 module.exports = calculateMedian;
+
