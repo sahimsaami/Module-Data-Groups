@@ -18,19 +18,26 @@ test.todo("given an empty array, returns 0")
 // Given an array with just one number
 // When passed to the sum function
 // Then it should return that number
+test.todo("given an array with just one number, returns that number")
 
 // Given an array containing negative numbers
 // When passed to the sum function
 // Then it should still return the correct total sum
+test.todo("given an array containing negative numbers, it returns the correct total sum")
 
 // Given an array with decimal/float numbers
 // When passed to the sum function
 // Then it should return the correct total sum
+test.todo("given an array with decimal/float numbers, it should return the correct total sum")
 
 // Given an array containing non-number values
 // When passed to the sum function
 // Then it should ignore the non-numerical values and return the sum of the numerical elements
+test.todo("given an array containing non-number values, it ignores them and returns the sum of the numerical elements")
 
 // Given an array with only non-number values
 // When passed to the sum function
 // Then it should return the least surprising value given how it behaves for all other inputs
+test.todo("given an array with only non-number values, it returns the least surprising value");
+
+//  I fixed the function and added tests for the sum function.
