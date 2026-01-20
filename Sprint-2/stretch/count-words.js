@@ -1,5 +1,6 @@
 /*
-  Count the number of times a word appears in a given string.
+  Count the number of times a word appears in a given string. 
+
 
   Write a function called countWords that
     - takes a string as an argument
@@ -17,6 +18,7 @@
     - Loops
     - Comparison inside if statements
     - Setting values on an object
+  
 
 ## Advanced challenges
 
@@ -26,3 +28,22 @@
 
 3. Order the results to find out which word is the most common in the input
 */
+function countWords(inputString) {
+  // my code here
+  const wordCounts = {};
+  const words = inputString.split(" ");
+
+  for (const word of words) {
+    const cleanedWord = word.toLowerCase().replace(/[.,!?;:]/g, ''); // Remove punctuation and convert to lowercase
+    if (cleanedWord) { // Check if the cleaned word is not an empty string
+      if (wordCounts[cleanedWord]) {
+        wordCounts[cleanedWord] += 1;
+      } else {
+        wordCounts[cleanedWord] = 1;
+      }
+    }
+  }
+
+  return wordCounts;
+}
+module.exports = countWords;  
