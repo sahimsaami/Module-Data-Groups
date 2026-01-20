@@ -10,3 +10,7 @@ test("parses querystring values containing =", () => {
     "equation": "x=y+1",
   });
 });
+test("key with empty value", () => {
+  expect(parseQueryString("key=")).toEqual({ key: "" });
+});
+
