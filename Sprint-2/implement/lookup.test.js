@@ -33,3 +33,29 @@ It should return:
    'CA': 'CAD'
  }
 */
+test("creates a country currency code lookup for multiple codes", () => {
+  const countryCurrencyPairs = [
+    ["US", "USD"],
+    ["CA", "CAD"],
+    ["GB", "GBP"],
+    ["EU", "EUR"],
+  ];
+
+  const lookup = createLookup(countryCurrencyPairs);
+
+  expect(lookup["US"]).toBe("USD");
+  expect(lookup["CA"]).toBe("CAD");
+  expect(lookup["GB"]).toBe("GBP");
+  expect(lookup["EU"]).toBe("EUR");
+});
+
+test.todo("creates an empty lookup when given an empty array");
+
+// Create a lookup object of key value pairs from an array of code pairs
+test("creates an empty lookup when given an empty array", () => {
+  const countryCurrencyPairs = [];
+
+  const lookup = createLookup(countryCurrencyPairs);
+
+  expect(lookup).toEqual({});
+});
