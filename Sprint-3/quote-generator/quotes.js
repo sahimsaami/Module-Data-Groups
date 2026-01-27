@@ -20,6 +20,19 @@ function pickFromArray(choices) {
   return choices[Math.floor(Math.random() * choices.length)];
 }
 
+function showRandomQuote() {
+  const quoteEl = document.getElementById("quote");
+  const authorEl = document.getElementById("author");
+
+  const randomQuote = pickFromArray(quotes);
+
+  quoteEl.innerText = randomQuote.quote;
+  authorEl.innerText = randomQuote.author;
+}
+window.onload = showRandomQuote;
+
+document.getElementById("new-quote").addEventListener("click", showRandomQuote);
+
 // A list of quotes you can use in your app.
 // DO NOT modify this array, otherwise the tests may break!
 const quotes = [
