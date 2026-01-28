@@ -1,25 +1,67 @@
-function populateTodoList(todos) {
-  let list = document.getElementById("todo-list");
-  // Write your code to create todo list elements with completed and delete buttons here, all todos should display inside the "todo-list" element.
-}
-
-// These are the same todos that currently display in the HTML
-// You will want to remove the ones in the current HTML after you have created them using JavaScript
 let todos = [
   { task: "Wash the dishes", completed: false },
   { task: "Do the shopping", completed: false },
 ];
 
+function populateTodoList(todosArray) {
+  const list = document.getElementById("todo-list");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  todosArray.forEach((todo, index) => {
+    const li = document.createElement("li");
+
+    const todoText = document.createElement("span");
+    todoText.innerText = todo.task;
+
+    li.style.textDecoration = todo.completed ? "line-through" : "none";
+
+    // ✅ Tick icon
+    const tickIcon = document.createElement("i");
+    tickIcon.className = "fa fa-check";
+    tickIcon.addEventListener("click", () => {
+      todo.completed = !todo.completed;
+      li.style.textDecoration = todo.completed ? "line-through" : "none";
+    });
+
+    // 🗑 Trash icon
+    const trashIcon = document.createElement("i");
+    trashIcon.className = "fa fa-trash";
+    trashIcon.addEventListener("click", () => {
+      todos.splice(index, 1);
+      populateTodoList(todos);
+    });
+
+    li.appendChild(todoText);
+    li.appendChild(tickIcon);
+    li.appendChild(trashIcon);
+    list.appendChild(li);
+  });
+}
+
+// Initial render
 populateTodoList(todos);
 
-// This function will take the value of the input field and add it as a new todo to the bottom of the todo list. These new todos will need the completed and delete buttons adding like normal.
-function addNewTodo(event) {
-  // The code below prevents the page from refreshing when we click the 'Add Todo' button.
+// Add todo
+document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
-  // Write your code here... and remember to reset the input field to be blank after creating a todo!
-}
 
-// Advanced challenge: Write a fucntion that checks the todos in the todo list and deletes the completed ones (we can check which ones are completed by seeing if they have the line-through styling applied or not).
-function deleteAllCompletedTodos() {
-  // Write your code here...
-}
+  const input = document.getElementById("todoInput");
+  const text = input.value.trim();
+
+  if (text !== "") {
+    todos.push({ task: text, completed: false });
+    populateTodoList(todos);
+    input.value = "";
+  }
+});
+
+// Remove all completed
+document
+  .getElementById("remove-all-completed")
+  .addEventListener("click", function () {
+    todos = todos.filter(todo => !todo.completed);
+    populateTodoList(todos);
+  });
+
